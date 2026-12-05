@@ -15,6 +15,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 export default defineConfig({
 	plugins: [
 		mdsvex({
+			extensions: ['.svx', '.md'],
 			heading_ids: true,
 			unwrap_images: true,
 			plugins: [code_blocks(), figures(), anchors(), toc(), external_links(), page_data()]
