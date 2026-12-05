@@ -6,7 +6,6 @@ dateLabel: 10/13–22
 lane: app
 phase: oct
 summary: Craftillっていうレジアプリ
-tools: [Swift, MacbookNeo, iPad]
 ---
 
 ## きっかけ

@@ -35,13 +35,13 @@
 
 		<p class="article-summary">{article.summary}</p>
 
-		{#if article.tools?.length}
+		<!-- 	{#if article.tools?.length}
 			<ul class="article-tools" aria-label="使用したもの">
 				{#each article.tools as tool (tool)}
 					<li>{tool}</li>
 				{/each}
 			</ul>
-		{/if}
+		{/if} -->
 
 		<span class="read-more">
 			記事を読む <span aria-hidden="true">→</span>

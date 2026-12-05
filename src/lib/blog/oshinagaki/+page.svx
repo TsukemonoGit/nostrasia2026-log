@@ -6,7 +6,7 @@ dateLabel: 10月下旬
 lane: design
 phase: oct
 summary: AIをしばきながら自分でしあげる
-tools: [Canva, LLM, ]
+
 ---
 
 ## きっかけ

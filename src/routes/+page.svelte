@@ -2,13 +2,14 @@
 	import type { PageProps } from './$types';
 	import ArticleCard from '#lib/blog/ArticleCard.svelte';
 	import { SvelteMap } from 'svelte/reactivity';
+	import { pheseLabels, type Phase } from '#lib/types.ts';
 
 	let { data }: PageProps = $props();
 
 	const articleCount = $derived(data.timeline.filter((item) => item.type === 'article').length);
 	const recordCount = $derived(data.timeline.filter((item) => item.type === 'record').length);
 	const phaseGroups = $derived.by(() => {
-		const groups = new SvelteMap<string, typeof data.timeline>();
+		const groups = new SvelteMap<Phase, typeof data.timeline>();
 		for (const item of data.timeline) {
 			const list = groups.get(item.phase);
 			if (list) list.push(item);
@@ -54,11 +55,11 @@
 				<h3
 					class="m-0 flex items-center gap-3 text-sm font-semibold tracking-widest text-ink-sub after:h-px after:flex-1 after:bg-line after:content-['']"
 				>
-					{phaseId}
+					{pheseLabels[phaseId]}
 				</h3>
 
 				<div
-					class="relative grid gap-6 before:absolute before:top-2 before:bottom-2 before:left-[4.5rem] before:w-px before:bg-line before:content-[''] sm:before:left-[5.75rem]"
+					class="relative grid gap-6 before:absolute before:top-2 before:bottom-2 before:left-18 before:w-px before:bg-line before:content-[''] sm:before:left-23"
 				>
 					{#each items as item, idx (item.type === 'article' ? item.slug : `${item.date}-${idx}`)}
 						<article
@@ -75,7 +76,7 @@
 
 							<span
 								aria-hidden="true"
-								class="absolute top-[0.45rem] left-[4.5rem] size-2 -translate-x-1/2 rounded-full sm:left-[5.75rem] {item.type ===
+								class="absolute top-[0.45rem] left-18 size-2 -translate-x-1/2 rounded-full sm:left-23 {item.type ===
 								'article'
 									? 'bg-accent'
 									: 'border border-dot bg-page'}"

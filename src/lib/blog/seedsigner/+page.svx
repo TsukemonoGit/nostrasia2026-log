@@ -6,7 +6,7 @@ dateLabel:
 lane: thing
 phase: after
 summary: しぐなーだよ
-tools: []
+
 ---
 
 ## きっかけ

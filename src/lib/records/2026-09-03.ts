@@ -5,5 +5,5 @@ export default {
 	date: '2026-09-03',
 	dateLabel: '9月上旬',
 	text: 'Nostrasiaへの参加を決める',
-	phase: 'sept'
+	phase: 'sep'
 } satisfies RecordItem;

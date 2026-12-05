@@ -2,11 +2,10 @@
 no: 8
 title: イベント当日
 date: 2026-11-29
-dateLabel: 当日
-lane: 
+dateLabel: 11/29
+lane: app
 phase: event
 summary: たのしかった
-tools: [ ]
 ---
 
 ## きっかけ

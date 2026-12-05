@@ -8,7 +8,16 @@ export const laneLabels: Record<Lane, string> = {
 };
 
 /** フェーズ（縦ログの見出しグループ） */
-export type Phase = 'june' | 'sept' | 'oct' | 'nov' | 'event' | 'after';
+export type Phase = 'jun' | 'sep' | 'oct' | 'nov' | 'event' | 'after';
+
+export const pheseLabels: Record<Phase, string> = {
+	jun: 'jun',
+	sep: 'sep',
+	oct: 'oct',
+	nov: 'nov',
+	event: 'Nostrasia2026',
+	after: 'その後'
+};
 
 /** 記事の frontmatter（.svx 先頭の YAML） */
 export type ArticleMeta = {
@@ -24,7 +33,7 @@ export type ArticleMeta = {
 	/** サムネイル。未設定ならプレースホルダー表示 */
 	thumb?: string;
 	/** 「使ったもの」チップ */
-	tools?: string[];
+	// tools?: string[];
 };
 
 /** 記事（メタ + スラッグ） */
