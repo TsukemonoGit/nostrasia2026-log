@@ -5,8 +5,8 @@ date: 2026-12-01
 dateLabel: 
 lane: thing
 phase: after
-summary: もらったケースを、家でゆっくり組む。
-tools: [ケース, ドライバー, 本体]
+summary: しぐなーだよ
+tools: []
 ---
 
 ## きっかけ
