@@ -35,16 +35,15 @@
 		</p>
 	</header>
 
-	<div class="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-		<h2 class="m-0 text-[1.3125rem] font-bold text-ink">支度の記録</h2>
+	<div class="flex-end flex flex-col-reverse items-end justify-between gap-x-6 gap-y-2">
 		<p class="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.6875rem] text-ink-sub">
 			<span class="flex items-center gap-1.5">
 				<span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
-				記事あり{articleCount}本（クリックで記事へ）
+				記事{articleCount}本
 			</span>
 			<span class="flex items-center gap-1.5 text-ink-mute">
 				<span aria-hidden="true" class="size-2 rounded-full border border-dot bg-page"></span>
-				記録だけ{recordCount}件（ページなし）
+				記録{recordCount}件
 			</span>
 		</p>
 	</div>

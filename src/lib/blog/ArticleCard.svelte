@@ -141,23 +141,23 @@
 		line-height: 1.7;
 	}
 
-	.article-tools {
+	/* .article-tools {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 6px;
 		margin: 12px 0 0;
 		padding: 0;
 		list-style: none;
-	}
+	} */
 
-	.article-tools li {
+	/* .article-tools li {
 		padding: 3px 9px;
 		border-radius: 999px;
 		background: var(--color-chip);
 		color: var(--color-chip-ink);
 		font-size: 0.75rem;
 		line-height: 1.5;
-	}
+	} */
 
 	.read-more {
 		margin-top: auto;
