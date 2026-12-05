@@ -1,6 +1,12 @@
 /** レーン（カテゴリ）。app.css の [data-lane] と一致させる */
 export type Lane = 'thing' | 'app' | 'design';
 
+export const laneLabels: Record<Lane, string> = {
+	thing: 'モノ',
+	app: 'アプリ',
+	design: 'デザイン'
+};
+
 /** フェーズ（縦ログの見出しグループ） */
 export type Phase = 'june' | 'sept' | 'oct' | 'nov' | 'event' | 'after';
 

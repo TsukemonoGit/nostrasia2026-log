@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { resolve } from '$app/paths';
+	import ArticleCard from '#lib/blog/ArticleCard.svelte';
 	let { data }: PageProps = $props();
 
 	const articleCount = $derived(data.timeline.filter((item) => item.type === 'article').length);
@@ -33,17 +33,7 @@
 				</time>
 
 				{#if item.type === 'article'}
-					<a class="article-card" href={resolve('/blog/[slug]', { slug: item.slug })}>
-						<div class="article-meta">
-							<span>記事</span>
-							<span>No.{String(item.no).padStart(2, '0')}</span>
-						</div>
-
-						<h2>{item.title}</h2>
-						<p>{item.summary}</p>
-
-						<span class="read-more">記事を読む →</span>
-					</a>
+					<ArticleCard article={item} />
 				{:else}
 					<div class="record">
 						<p>{item.text}</p>
@@ -105,43 +95,6 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.article-card {
-		display: block;
-		padding: 1.5rem;
-		border: 1px solid var(--color-border, #ccc);
-		border-radius: 0.75rem;
-		color: inherit;
-		text-decoration: none;
-		transition: border-color 150ms ease;
-	}
-
-	.article-card:hover {
-		border-color: currentColor;
-	}
-
-	.article-meta {
-		display: flex;
-		justify-content: space-between;
-		font-size: 0.75rem;
-		opacity: 0.65;
-	}
-
-	.article-card h2 {
-		margin-block: 1rem 0.5rem;
-		font-size: 1.25rem;
-	}
-
-	.article-card p {
-		margin: 0;
-		line-height: 1.7;
-	}
-
-	.read-more {
-		display: inline-block;
-		margin-top: 1.25rem;
-		font-size: 0.8rem;
-	}
-
 	.record {
 		display: flex;
 		align-items: baseline;
@@ -173,10 +126,6 @@
 
 		.timeline::before {
 			left: 3.5rem;
-		}
-
-		.article-card {
-			padding: 1rem;
 		}
 	}
 </style>
