@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	/* ===== 背景・面 ===== */
+	--color-paper: #f3efe8; /* ページ全体の背景 */
+	--color-page: #fffdf9; /* 本文フレームの背景 */
+	--color-surface: #ffffff; /* 記事カード */
+	--color-surface-soft: #f1ece4; /* 引用・次の記事・下部パネル */
+	--color-surface-sunken: #e7e1d7; /* ブラウザ枠など濃いめの面 */
+
+	/* ===== 罫線 ===== */
+	--color-line: #ded7cb; /* 縦線・カード枠・区切り線 */
+	--color-line-strong: #d3ccc0; /* フレーム外枠 */
+
+	/* ===== 文字 ===== */
+	--color-ink: #2b2b2b; /* 見出し・タイトル */
+	--color-ink-body: #4f4a42; /* 本文 */
+	--color-ink-sub: #5a554d; /* 記録の一行・サブ */
+	--color-ink-desc: #6f675c; /* カードの概要文 */
+	--color-ink-mute: #8a8378; /* 日付・ナビ（非選択） */
+	--color-ink-faint: #a79e90; /* 「記録」タグ */
+
+	/* ===== 記録（ページなし）の点 ===== */
+	--color-dot: #b9b0a2;
+
+	/* ===== 写真プレースホルダー ===== */
+	--color-photo: #eae4da; /* 大きい写真 */
+	--color-photo-soft: #efe9df; /* カード内サムネ */
+	--color-photo-line: #c9c0b4;
+
+	/* ===== チップ（使ったもの） ===== */
+	--color-chip: #e8e3da;
+	--color-chip-ink: #5f584e;
+
+	/* ===== レーン（カテゴリ） ===== */
+	--color-lane-thing: #b5654a;
+	--color-lane-thing-soft: #f2e3dc;
+	--color-lane-thing-ink: #7a4a38; /* A-2バッジの文字色 */
+	--color-lane-app: #3b6e8f;
+	--color-lane-app-soft: #dde8ef;
+	--color-lane-design: #c99a2e;
+	--color-lane-design-soft: #f6ecd2;
+
+	/* ===== 記事内の見出し色 ===== */
+	--color-accent: #b5654a; /* きっかけ・困ったこと・kicker */
+	--color-info: #3b6e8f; /* 使ったもの・次に活かしたこと */
+	--color-success: #3c6b4a; /* できたこと・うまくいったこと */
+
+	/* ===== フォント ===== */
+	--font-sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', system-ui, sans-serif;
+
+	/* ===== 角丸 ===== */
+	--radius-card: 0.5rem;
+
+	/* ===== レイアウト（max-w-page で使用） ===== */
+	--container-page: 77.5rem; /* 1240px: 本文幅 */
+}
+
+/* ===== レーン切替 =====
+ * 要素に data-lane="thing|app|design" を付けると、
+ * 子孫で bg-(--lane) / text-(--lane) / bg-(--lane-soft) が使える。
+ * クラス名を動的生成しなくて済むため、Tailwind の検出漏れが起きない。
+ */
+@layer base {
+	[data-lane='thing'] {
+		--lane: var(--color-lane-thing);
+		--lane-soft: var(--color-lane-thing-soft);
+	}
+	[data-lane='app'] {
+		--lane: var(--color-lane-app);
+		--lane-soft: var(--color-lane-app-soft);
+	}
+	[data-lane='design'] {
+		--lane: var(--color-lane-design);
+		--lane-soft: var(--color-lane-design-soft);
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		background-color: var(--color-paper);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+}
