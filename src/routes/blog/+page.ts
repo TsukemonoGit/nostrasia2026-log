@@ -10,7 +10,7 @@ const posts = import.meta.glob<PostMetadata>('./*/+page.svx', {
 	import: 'metadata',
 	eager: true
 });
-console.log(posts);
+
 export function load() {
 	return {
 		posts: Object.entries(posts).map(([path, metadata]) => ({
