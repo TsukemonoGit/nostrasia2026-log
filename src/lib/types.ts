@@ -45,12 +45,3 @@ export type RecordItem = {
 
 /** 縦ログの1要素 */
 export type LogItem = Article | RecordItem;
-
-/** フェーズ見出しの表示定義 */
-export type PhaseInfo = {
-	id: Phase;
-	/** 「6月」「当日」「その後」 */
-	title: string;
-	/** 「前史 / MacBook Neo」「イベント前 / きっかけと試作」等 */
-	caption: string;
-};

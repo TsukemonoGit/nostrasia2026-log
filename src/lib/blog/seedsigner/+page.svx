@@ -2,7 +2,7 @@
 no: 9
 title: シードサイナーケースを組み立てる
 date: 2026-12-01
-dateLabel: イベント後
+dateLabel: 
 lane: thing
 phase: after
 summary: もらったケースを、家でゆっくり組む。

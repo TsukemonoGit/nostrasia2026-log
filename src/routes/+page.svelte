@@ -1,131 +1,99 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import ArticleCard from '#lib/blog/ArticleCard.svelte';
+	import { SvelteMap } from 'svelte/reactivity';
+
 	let { data }: PageProps = $props();
 
 	const articleCount = $derived(data.timeline.filter((item) => item.type === 'article').length);
-
 	const recordCount = $derived(data.timeline.filter((item) => item.type === 'record').length);
-
-	function formatDate(date: string): string {
-		return date.slice(5).replace('-', '/');
-	}
+	const phaseGroups = $derived.by(() => {
+		const groups = new SvelteMap<string, typeof data.timeline>();
+		for (const item of data.timeline) {
+			const list = groups.get(item.phase);
+			if (list) list.push(item);
+			else groups.set(item.phase, [item]);
+		}
+		return [...groups];
+	});
 </script>
 
 <svelte:head>
-	<title>支度ログ</title>
-	<meta name="description" content="Nostrasiaに向けた準備と、その後の記録。" />
+	<title>Nostrasia2026 フリマ参加 log</title>
+	<meta name="description" content="Nostrasia2026 に向けた支度の記録。" />
 </svelte:head>
 
-<main>
-	<header>
-		<p>2026 / NOSTRASIA</p>
-		<h1>支度の記録</h1>
-		<p>上から下へ読む、支度の記録。</p>
-		<p>記事 {articleCount}本 / 記録 {recordCount}件</p>
+<main class="mx-auto w-[min(100%-2rem,760px)] pt-16 pb-32">
+	<header class="mb-12">
+		<h1 class="mt-2 text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.2] font-bold text-ink">
+			Nostrasia2026 フリマ参加 log
+		</h1>
+		<p class="mt-4 text-sm leading-[1.8] text-ink-sub">
+			11/29 GOX Tokyoで行われたNostrasia2026<br />
+			にむけてあれこれいっぱいやったのでひとつの記事にはおさまらなかったやつ
+		</p>
 	</header>
 
-	<section class="timeline" aria-label="活動の時系列">
-		{#each data.timeline as item (item.type === 'article' ? item.slug : item.date)}
-			<article class="timeline-item">
-				<time datetime={item.date}>
-					{formatDate(item.date)}
-				</time>
+	<div class="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+		<h2 class="m-0 text-[1.3125rem] font-bold text-ink">支度の記録</h2>
+		<p class="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.6875rem] text-ink-sub">
+			<span class="flex items-center gap-1.5">
+				<span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
+				記事あり{articleCount}本（クリックで記事へ）
+			</span>
+			<span class="flex items-center gap-1.5 text-ink-mute">
+				<span aria-hidden="true" class="size-2 rounded-full border border-dot bg-page"></span>
+				記録だけ{recordCount}件（ページなし）
+			</span>
+		</p>
+	</div>
 
-				{#if item.type === 'article'}
-					<ArticleCard article={item} />
-				{:else}
-					<div class="record">
-						<p>{item.text}</p>
-						<span>記録</span>
-					</div>
-				{/if}
-			</article>
+	<div class="grid gap-16" aria-label="活動の時系列">
+		{#each phaseGroups as [phaseId, items] (phaseId)}
+			<section class="grid gap-6" data-phase={phaseId} aria-label={phaseId}>
+				<h3
+					class="m-0 flex items-center gap-3 text-sm font-semibold tracking-widest text-ink-sub after:h-px after:flex-1 after:bg-line after:content-['']"
+				>
+					{phaseId}
+				</h3>
+
+				<div
+					class="relative grid gap-6 before:absolute before:top-2 before:bottom-2 before:left-[4.5rem] before:w-px before:bg-line before:content-[''] sm:before:left-[5.75rem]"
+				>
+					{#each items as item, idx (item.type === 'article' ? item.slug : `${item.date}-${idx}`)}
+						<article
+							class="relative grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-6"
+							data-phase={item.phase}
+							data-type={item.type}
+						>
+							<time
+								class="pt-[0.2rem] text-right text-[0.8125rem] text-ink-mute tabular-nums"
+								datetime={item.date}
+							>
+								{item.dateLabel}
+							</time>
+
+							<span
+								aria-hidden="true"
+								class="absolute top-[0.45rem] left-[4.5rem] size-2 -translate-x-1/2 rounded-full sm:left-[5.75rem] {item.type ===
+								'article'
+									? 'bg-accent'
+									: 'border border-dot bg-page'}"
+							></span>
+
+							<div class="min-w-0">
+								{#if item.type === 'article'}
+									<ArticleCard article={item} />
+								{:else}
+									<p class="m-0 py-[0.15rem] text-[0.9375rem] leading-[1.7] text-ink-sub">
+										{item.text}
+									</p>
+								{/if}
+							</div>
+						</article>
+					{/each}
+				</div>
+			</section>
 		{/each}
-	</section>
+	</div>
 </main>
-
-<style>
-	main {
-		width: min(100% - 2rem, 760px);
-		margin-inline: auto;
-		padding-block: 4rem 8rem;
-	}
-
-	header {
-		margin-bottom: 4rem;
-	}
-
-	header > p:first-child {
-		font-size: 0.75rem;
-		letter-spacing: 0.12em;
-	}
-
-	h1 {
-		margin-block: 1rem;
-		font-size: clamp(2rem, 6vw, 3.5rem);
-	}
-
-	.timeline {
-		position: relative;
-		display: grid;
-		gap: 2rem;
-	}
-
-	.timeline::before {
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: 4.25rem;
-		width: 1px;
-		background: var(--color-border, #ccc);
-		content: '';
-	}
-
-	.timeline-item {
-		position: relative;
-		display: grid;
-		grid-template-columns: 3.5rem minmax(0, 1fr);
-		gap: 1.5rem;
-	}
-
-	time {
-		padding-top: 0.25rem;
-		font-size: 0.8rem;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.record {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 1rem;
-		padding-block: 0.25rem;
-	}
-
-	.record p {
-		margin: 0;
-		line-height: 1.7;
-	}
-
-	.record span {
-		flex-shrink: 0;
-		font-size: 0.7rem;
-		opacity: 0.55;
-	}
-
-	@media (max-width: 480px) {
-		main {
-			width: min(100% - 1.5rem, 760px);
-		}
-
-		.timeline-item {
-			grid-template-columns: 3rem minmax(0, 1fr);
-			gap: 1rem;
-		}
-
-		.timeline::before {
-			left: 3.5rem;
-		}
-	}
-</style>

@@ -10,7 +10,7 @@
 </script>
 
 <a
-	class="article-card"
+	class="article-card shadow-xs transition duration-75 hover:scale-101 hover:shadow-md active:scale-99 active:shadow-none"
 	data-lane={article.lane}
 	href={resolve('/blog/[slug]', { slug: article.slug })}
 >
@@ -28,6 +28,7 @@
 		<div class="article-meta">
 			<span class="article-lane">{laneLabels[article.lane]}</span>
 			<span class="article-number">No.{String(article.no).padStart(2, '0')}</span>
+			<time class="article-date" datetime={article.date}>{article.dateLabel}</time>
 		</div>
 
 		<h2>{article.title}</h2>
@@ -61,14 +62,6 @@
 		background: var(--color-surface);
 		color: inherit;
 		text-decoration: none;
-		transition:
-			border-color 150ms ease,
-			transform 150ms ease;
-	}
-
-	.article-card:hover {
-		border-color: var(--lane);
-		transform: translateY(-1px);
 	}
 
 	.article-thumb {
@@ -111,6 +104,7 @@
 
 	.article-meta {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 10px;
 		margin-bottom: 7px;
@@ -125,7 +119,8 @@
 		font-weight: 600;
 	}
 
-	.article-number {
+	.article-number,
+	.article-date {
 		color: var(--color-ink-mute);
 		font-size: 0.75rem;
 		font-variant-numeric: tabular-nums;
