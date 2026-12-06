@@ -1,8 +1,8 @@
 ---
 no: 9
 title: シードサイナーケースを組み立てる
-date: 2026-12-01
-dateLabel: 
+date: 2026-12-02
+dateLabel: 12/2
 lane: thing
 phase: after
 summary: しぐなーだよ
@@ -41,7 +41,7 @@ summary: しぐなーだよ
 
 ケースに収まって、持ち運べる形になった。
 
-> もらったものも、自分の手で。
+
 
 ## 次に活かしたこと
 
