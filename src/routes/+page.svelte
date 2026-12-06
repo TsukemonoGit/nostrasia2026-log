@@ -17,7 +17,6 @@
 		}
 		return [...groups];
 	});
-	console.log(phaseGroups);
 </script>
 
 <svelte:head>
