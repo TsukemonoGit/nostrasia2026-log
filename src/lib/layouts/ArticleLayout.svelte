@@ -7,7 +7,24 @@
 	interface Props extends ArticleMeta {
 		children: Snippet;
 	}
-	let { title, date, dateLabel, lane,/*  phase, */ summary, thumb, children }: Props = $props();
+	let { title, date, dateLabel, lane, /*  phase, */ summary, thumb, children }: Props = $props();
+
+	import type { Attachment } from 'svelte/attachments';
+
+	// 画像の縦横比(幅/高さ)を --r に入れる
+	const fitImages: Attachment<HTMLElement> = (node) => {
+		const setRatio = (img: HTMLImageElement) => {
+			if (img.naturalWidth && img.naturalHeight) {
+				img.style.setProperty('--r', String(img.naturalWidth / img.naturalHeight));
+			}
+		};
+		const onLoad = (e: Event) => {
+			if (e.target instanceof HTMLImageElement) setRatio(e.target);
+		};
+		node.querySelectorAll('img').forEach(setRatio);
+		node.addEventListener('load', onLoad, true);
+		return () => node.removeEventListener('load', onLoad, true);
+	};
 </script>
 
 <article
@@ -50,6 +67,7 @@
 	{/if}
 
 	<div
+		{@attach fitImages}
 		class="prose max-w-none
 			prose-h2:mt-0 prose-h2:mb-3 prose-h2:break-after-avoid prose-h2:border-l-4 prose-h2:border-(--lane) prose-h2:pl-3 prose-h2:text-sm prose-h2:font-bold prose-h2:text-(--lane)
 			prose-p:mt-0 prose-p:mb-6 prose-p:text-[0.9375rem] prose-p:leading-[1.9] prose-p:text-ink-body
@@ -60,8 +78,8 @@
 			prose-strong:text-ink prose-code:rounded prose-code:bg-chip
 			prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em] prose-code:font-normal prose-code:text-chip-ink prose-code:before:content-none prose-code:after:content-none prose-ul:mt-0 prose-ul:mb-6
 			prose-li:my-1 prose-li:text-[0.9375rem] prose-li:text-ink-body
-			prose-img:my-0 prose-img:aspect-square prose-img:max-h-46 prose-img:rounded-card prose-img:border prose-img:border-line
-			prose-img:object-cover prose-hr:border-line [&_blockquote_p]:m-0 [&_blockquote_p]:before:content-none
+			prose-img:my-0 prose-img:h-auto prose-img:w-[calc(18rem*max(1,var(--r,1)))] prose-img:max-w-full prose-img:rounded-card prose-img:border prose-img:border-line
+			prose-hr:border-line [&_blockquote_p]:m-0 [&_blockquote_p]:before:content-none
 			[&_blockquote_p]:after:content-none"
 	>
 		{@render children()}
