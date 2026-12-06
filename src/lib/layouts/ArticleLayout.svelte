@@ -54,7 +54,6 @@
 			</div>
 		{/if} -->
 		<div>
-			<div class="mb-5 h-1 w-12 rounded-full bg-(--lane)"></div>
 			<p class="mb-3 flex items-center gap-2 text-xs font-bold text-accent">
 				<time datetime={date}>{dateLabel}</time>
 				<span class="rounded-full bg-(--lane-soft) px-2.5 py-0.5 text-(--lane)">
@@ -71,7 +70,12 @@
 	<div
 		{@attach fitImages}
 		class="prose max-w-none
-			prose-h2:mt-0 prose-h2:mb-3 prose-h2:break-after-avoid prose-h2:border-l-4 prose-h2:border-(--lane) prose-h2:pl-3 prose-h2:text-sm prose-h2:font-bold prose-h2:text-(--lane)
+			prose-headings:break-after-avoid prose-headings:tracking-tight
+			prose-h2:mt-0 prose-h2:mb-3 prose-h2:border-l-4 prose-h2:border-(--lane) prose-h2:pl-3 prose-h2:text-xl prose-h2:font-bold prose-h2:text-(--lane)
+			prose-h3:mt-10 prose-h3:mb-4 prose-h3:border-b prose-h3:border-line prose-h3:pb-2 prose-h3:text-xl prose-h3:font-bold prose-h3:text-ink
+			prose-h4:mt-8 prose-h4:mb-3 prose-h4:border-l-2 prose-h4:border-(--lane) prose-h4:pl-3 prose-h4:text-base prose-h4:font-bold prose-h4:text-ink
+			prose-h5:mt-6 prose-h5:mb-2 prose-h5:text-sm prose-h5:font-bold prose-h5:text-ink-sub
+			prose-h6:mt-6 prose-h6:mb-2 prose-h6:text-xs prose-h6:font-bold prose-h6:tracking-wider prose-h6:text-ink-mute
 			prose-p:mt-0 prose-p:mb-6 prose-p:text-[0.9375rem] prose-p:leading-[1.9] prose-p:text-ink-body
 			prose-a:text-info prose-a:underline
 			prose-a:underline-offset-4 prose-a:hover:text-accent prose-blockquote:mt-0 prose-blockquote:mb-6

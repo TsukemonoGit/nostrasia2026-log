@@ -20,7 +20,7 @@ export default defineConfig({
 			heading_ids: true,
 			unwrap_images: true,
 			components: '#lib/markdown.ts',
-			plugins: [code_blocks(), figures(), anchors(), toc(), external_links(), page_data()]
+			plugins: [code_blocks(), figures(), toc(), external_links(), page_data()]
 		}),
 		svelteDevtools(),
 		tailwindcss(),
