@@ -66,7 +66,7 @@ summary: 業者に頼むか、自分で作るか
 顔パーツはこういうのがあるし
 工夫次第でいろいろ作れるとおもわれ！
 
-https://shop-green-ocean.com/?pid=186235595
+[https://shop-green-ocean.com/?pid=186235595](https://shop-green-ocean.com/?pid=186235595)
 :::
 
 :::chat(from=me)
