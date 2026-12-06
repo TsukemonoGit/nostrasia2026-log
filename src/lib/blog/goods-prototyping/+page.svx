@@ -1,5 +1,5 @@
 ---
-no: 1
+
 title: グッズ試作
 date: 2026-09-025
 dateLabel: 9月下旬

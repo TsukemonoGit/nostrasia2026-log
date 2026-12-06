@@ -21,7 +21,6 @@ export const pheseLabels: Record<Phase, string> = {
 
 /** 記事の frontmatter（.svx 先頭の YAML） */
 export type ArticleMeta = {
-	no: number;
 	title: string;
 	/** 並び替え用。ISO形式 YYYY-MM-DD */
 	date: string;

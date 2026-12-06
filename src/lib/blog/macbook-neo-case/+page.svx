@@ -1,5 +1,5 @@
 ---
-no: 2
+
 title: MacBookNeo入れを作る
 date: 2026-10-10
 dateLabel: 10/10

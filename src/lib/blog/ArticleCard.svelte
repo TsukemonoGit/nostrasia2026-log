@@ -18,20 +18,18 @@
 		{#if article.thumb}
 			<img src={article.thumb} alt="" loading="lazy" />
 		{:else}
-			<div class="thumb-placeholder" aria-hidden="true">
-				<span>{String(article.no).padStart(2, '0')}</span>
-			</div>
+			<div class="thumb-placeholder" aria-hidden="true"></div>
 		{/if}
 	</div>
 
-	<div class="article-content">
-		<div class="article-meta">
-			<span class="article-lane">{laneLabels[article.lane]}</span>
-			<span class="article-number">No.{String(article.no).padStart(2, '0')}</span>
-			<time class="article-date" datetime={article.date}>{article.dateLabel}</time>
-		</div>
-
+	<div class="article-content related">
 		<h2>{article.title}</h2>
+		<div
+			class="absolute right-1 bottom-1 z-10 text-xs font-bold text-(--lane)/50"
+			data-lane={article.lane}
+		>
+			{laneLabels[article.lane]}
+		</div>
 
 		<p class="article-summary">{article.summary}</p>
 
@@ -87,12 +85,6 @@
 		min-height: 112px;
 		place-items: center;
 		color: var(--color-ink-mute);
-	}
-
-	.thumb-placeholder span {
-		font-size: 1.5rem;
-		font-variant-numeric: tabular-nums;
-		opacity: 0.5;
 	}
 
 	.article-content {

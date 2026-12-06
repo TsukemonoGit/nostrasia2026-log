@@ -1,5 +1,5 @@
 ---
-no: 8
+
 title: イベント当日
 date: 2026-11-29
 dateLabel: 11/29
