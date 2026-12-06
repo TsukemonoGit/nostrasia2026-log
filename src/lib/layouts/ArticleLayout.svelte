@@ -7,7 +7,7 @@
 	interface Props extends ArticleMeta {
 		children: Snippet;
 	}
-	let { title, date, dateLabel, lane, phase, summary, thumb, children }: Props = $props();
+	let { title, date, dateLabel, lane,/*  phase, */ summary, thumb, children }: Props = $props();
 </script>
 
 <article
