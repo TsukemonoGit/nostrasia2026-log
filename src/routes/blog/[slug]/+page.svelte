@@ -1,18 +1,12 @@
 <script lang="ts">
+	import type { ArticleMeta } from '#lib/types.ts';
 	import { page } from '$app/state';
-	import type { Component } from 'svelte';
 
-	interface PostMetadata {
-		no: number;
-		title: string;
-		date: string;
-		dateLabel: string;
-		summary: string;
-	}
+	import type { Component } from 'svelte';
 
 	interface PostModule {
 		default: Component;
-		metadata: PostMetadata;
+		metadata: ArticleMeta;
 	}
 
 	// 記事ファイルをまとめて読み込む

@@ -16,6 +16,7 @@ export default defineConfig({
 	plugins: [
 		mdsvex({
 			extensions: ['.svx', '.md'],
+			templates: { default: '#lib/layouts/ArticleLayout.svelte' },
 			heading_ids: true,
 			unwrap_images: true,
 			plugins: [code_blocks(), figures(), anchors(), toc(), external_links(), page_data()]
