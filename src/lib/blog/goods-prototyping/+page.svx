@@ -1,8 +1,8 @@
 ---
 
 title: グッズ試作
-date: 2026-09-25
-dateLabel: 9月下旬
+date: 2026-09-15
+dateLabel: 9/14-9/27
 lane: thing
 phase: sep
 thumb: /goods-prototyping/1.jpg

@@ -17,6 +17,7 @@
 		}
 		return [...groups];
 	});
+	console.log(phaseGroups);
 </script>
 
 <svelte:head>
@@ -60,7 +61,7 @@
 				<div
 					class="relative grid gap-6 before:absolute before:top-2 before:bottom-2 before:left-18 before:w-px before:bg-line before:content-[''] sm:before:left-23"
 				>
-					{#each items as item, idx (item.type === 'article' ? item.slug : `${item.date}-${idx}`)}
+					{#each items.sort() as item, idx (item.type === 'article' ? item.slug : `${item.date}-${idx}`)}
 						<article
 							class="relative grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-6"
 							data-phase={item.phase}
