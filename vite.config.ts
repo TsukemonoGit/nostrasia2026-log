@@ -19,6 +19,7 @@ export default defineConfig({
 			templates: { default: '#lib/layouts/ArticleLayout.svelte' },
 			heading_ids: true,
 			unwrap_images: true,
+			components: '#lib/markdown.ts',
 			plugins: [code_blocks(), figures(), anchors(), toc(), external_links(), page_data()]
 		}),
 		svelteDevtools(),

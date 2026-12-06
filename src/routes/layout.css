@@ -88,3 +88,34 @@
 		-webkit-font-smoothing: antialiased;
 	}
 }
+
+.prose .chat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	max-width: 80%;
+	margin: 0 0 0.75rem;
+}
+.prose .chat[data-from='me'] {
+	margin-left: auto;
+	align-items: flex-end;
+}
+.prose .chat::before {
+	content: attr(data-time);
+	font-size: 0.6875rem;
+	color: var(--color-ink-mute);
+}
+.prose .chat > p {
+	margin: 0;
+	padding: 0.5rem 0.875rem;
+	border-radius: 1rem;
+	background: var(--color-surface-soft);
+	color: var(--color-ink-body);
+	font-size: 0.9375rem;
+	line-height: 1.7;
+	overflow-wrap: anywhere;
+}
+.prose .chat[data-from='me'] > p {
+	background: var(--lane-soft);
+	color: var(--color-ink);
+}
