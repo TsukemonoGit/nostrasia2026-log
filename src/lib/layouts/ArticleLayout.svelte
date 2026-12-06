@@ -1,13 +1,14 @@
 <script lang="ts">
 	import { laneLabels, type ArticleMeta } from '#lib/types.ts';
-	import { asset, resolve } from '$app/paths';
-	import type { AssetPath } from '$app/types';
+	import { /*  asset, */ resolve } from '$app/paths';
+	// import type { AssetPath } from '$app/types';
 	import type { Snippet } from 'svelte';
 
 	interface Props extends ArticleMeta {
 		children: Snippet;
 	}
-	let { title, date, dateLabel, lane, /*  phase, */ summary, thumb, children }: Props = $props();
+	let { title, date, dateLabel, lane, /*  phase, */ summary, /* thumb, */ children }: Props =
+		$props();
 
 	import type { Attachment } from 'svelte/attachments';
 
@@ -38,33 +39,34 @@
 		← Top
 	</a>
 
-	<header class="mt-8 mb-10">
-		<div class="mb-5 h-1 w-12 rounded-full bg-(--lane)"></div>
-		<p class="mb-3 flex items-center gap-2 text-xs font-bold text-accent">
-			<time datetime={date}>{dateLabel}</time>
-			<span class="rounded-full bg-(--lane-soft) px-2.5 py-0.5 text-(--lane)">
-				{laneLabels[lane]}
-			</span>
-		</p>
-		<h1 class="text-3xl leading-tight font-bold tracking-tight text-ink md:text-4xl">{title}</h1>
-		{#if summary}
-			<p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-sub">{summary}</p>
-		{/if}
-	</header>
-
-	{#if thumb}
-		<img
-			src={asset(thumb as AssetPath)}
-			alt=""
-			class="mb-10 aspect-2/1 w-full rounded-card border border-line object-cover md:aspect-1240/290"
-		/>
-	{:else}
-		<div
-			class="mb-10 flex aspect-2/1 w-full items-center justify-center rounded-card border border-dashed border-photo-line bg-photo text-xs text-ink-mute md:aspect-1240/290"
-		>
-			写真
+	<header class=" mt-8 mb-10">
+		<!-- {#if thumb}
+			<img
+				src={asset(thumb as AssetPath)}
+				alt=""
+				class="aspect-square h-24 w-24 rounded-card border border-line object-cover"
+			/>
+		{:else}
+			<div
+				class=" flex aspect-square h-24 w-24 items-center justify-center rounded-card border border-dashed border-photo-line bg-photo text-xs text-ink-mute"
+			>
+				写真
+			</div>
+		{/if} -->
+		<div>
+			<div class="mb-5 h-1 w-12 rounded-full bg-(--lane)"></div>
+			<p class="mb-3 flex items-center gap-2 text-xs font-bold text-accent">
+				<time datetime={date}>{dateLabel}</time>
+				<span class="rounded-full bg-(--lane-soft) px-2.5 py-0.5 text-(--lane)">
+					{laneLabels[lane]}
+				</span>
+			</p>
+			<h1 class="text-3xl leading-tight font-bold tracking-tight text-ink md:text-4xl">{title}</h1>
+			{#if summary}
+				<p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-sub">{summary}</p>
+			{/if}
 		</div>
-	{/if}
+	</header>
 
 	<div
 		{@attach fitImages}

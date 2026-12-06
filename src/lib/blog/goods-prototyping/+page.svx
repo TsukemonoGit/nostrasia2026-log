@@ -128,18 +128,6 @@ https://shop-green-ocean.com/?pid=186235595
 
 ::sep[のすあじのロゴのやつとかNostrっぽいやつどこいった？]
 
-:::chat[2026/09/27](from=me)
-文字むずい！
-![img](/goods-prototyping/10.jpg)
-:::
-:::chat(from=me)
-文字できた！
-薄い透明レジン作ってマジックで書いた！
-![img](/goods-prototyping/12.jpg)
-![img](/goods-prototyping/11.jpg)
-:::
-
-:::chat(from=you)
-ええやん
-:::
 ::::
+
+ということで、レジン手作りグッヅを量産することにしました。
