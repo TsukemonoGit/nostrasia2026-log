@@ -71,7 +71,7 @@
 		{@attach fitImages}
 		class="prose max-w-none
 			prose-headings:break-after-avoid prose-headings:tracking-tight
-			prose-h2:mt-0 prose-h2:mb-3 prose-h2:border-l-4 prose-h2:border-(--lane) prose-h2:pl-3 prose-h2:text-xl prose-h2:font-bold prose-h2:text-(--lane)
+			prose-h2:mt-10 prose-h2:mb-3 prose-h2:border-l-4 prose-h2:border-(--lane) prose-h2:pl-3 prose-h2:text-xl prose-h2:font-bold prose-h2:text-(--lane)
 			prose-h3:mt-10 prose-h3:mb-4 prose-h3:border-b prose-h3:border-line prose-h3:pb-2 prose-h3:text-xl prose-h3:font-bold prose-h3:text-ink
 			prose-h4:mt-8 prose-h4:mb-3 prose-h4:border-l-2 prose-h4:border-(--lane) prose-h4:pl-3 prose-h4:text-base prose-h4:font-bold prose-h4:text-ink
 			prose-h5:mt-6 prose-h5:mb-2 prose-h5:text-sm prose-h5:font-bold prose-h5:text-ink-sub
