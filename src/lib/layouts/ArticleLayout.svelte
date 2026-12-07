@@ -86,7 +86,9 @@
 			prose-li:my-1 prose-li:text-[0.9375rem] prose-li:text-ink-body
 			prose-img:my-0 prose-img:h-auto prose-img:w-[calc(18rem*max(1,var(--r,1)))] prose-img:max-w-full prose-img:rounded-card prose-img:border prose-img:border-line
 			prose-hr:border-line [&_blockquote_p]:m-0 [&_blockquote_p]:before:content-none
-			[&_blockquote_p]:after:content-none"
+			[&_blockquote_p]:after:content-none
+			[&_pre_code]:rounded-none [&_pre_code]:bg-transparent [&_pre_code]:p-0
+			[&_pre_code]:text-[0.85em] [&_pre_code]:leading-[1.7] [&_pre_code]:text-inherit"
 	>
 		{@render children()}
 	</div>
