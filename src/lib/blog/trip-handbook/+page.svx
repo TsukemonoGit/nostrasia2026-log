@@ -1,7 +1,7 @@
 ---
 title: 旅のしおりを作る
 date: 2026-11-28
-dateLabel: 
+thumb: /trip-handbook/shiori.png
 lane: thing
 phase: nov
 summary: 旅にしおりは必須
@@ -13,5 +13,3 @@ summary: 旅にしおりは必須
 
 ちなみに、去年ののすあじから、旅行の度にCANVAで作成している。
 ![](/trip-handbook/shiori.png)
-
-
