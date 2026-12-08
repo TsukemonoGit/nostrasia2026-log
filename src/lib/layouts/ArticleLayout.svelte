@@ -64,6 +64,7 @@
 		{@attach fitImages}
 		class="prose max-w-none break-words
 			prose-headings:break-after-avoid prose-headings:tracking-tight
+			prose-h1:mt-12 prose-h1:mb-5 prose-h1:border-b-2 prose-h1:border-(--lane) prose-h1:pb-3 prose-h1:text-2xl prose-h1:leading-tight prose-h1:font-bold prose-h1:text-ink
 			prose-h2:mt-10 prose-h2:mb-3 prose-h2:border-l-4 prose-h2:border-(--lane) prose-h2:pl-3 prose-h2:text-xl prose-h2:font-bold prose-h2:text-(--lane)
 			prose-h3:mt-10 prose-h3:mb-4 prose-h3:border-b prose-h3:border-line prose-h3:pb-2 prose-h3:text-xl prose-h3:font-bold prose-h3:text-ink
 			prose-h4:mt-8 prose-h4:mb-3 prose-h4:border-l-2 prose-h4:border-(--lane) prose-h4:pl-3 prose-h4:text-base prose-h4:font-bold prose-h4:text-ink
