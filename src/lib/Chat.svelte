@@ -26,11 +26,16 @@
 <style>
 	.bubble {
 		overflow-wrap: anywhere;
+		white-space: pre-wrap;
 	}
 	.bubble :global(p) {
 		margin: 0;
 	}
 	.bubble :global(p + p) {
 		margin-top: 0.5rem;
+	}
+	.bubble :global(ul),
+	.bubble :global(ol) {
+		white-space: normal;
 	}
 </style>
