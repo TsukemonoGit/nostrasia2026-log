@@ -1,5 +1,6 @@
 import type { PageLoad } from './$types';
-import type { Article, ArticleMeta, Phase } from '#lib/types.ts';
+import type { Article, ArticleMeta, LogItem, Phase } from '#lib/types.ts';
+import { records } from '#lib/records/index.js';
 import type { Component } from 'svelte';
 
 interface PostModule {
@@ -35,9 +36,15 @@ export const load: PageLoad = async ({ params }) => {
 	const loader = articleModules[`/src/lib/blog/${params.slug}/+page.svx`];
 	const post = loader ? await loader() : null;
 
+	// 目次には記事がない「記録」も並べる
+	const timeline: LogItem[] = [...articles, ...records].sort((a, b) =>
+		a.date.localeCompare(b.date)
+	);
+
 	return {
 		slug: params.slug,
 		articles,
+		timeline,
 		post
 	};
 };

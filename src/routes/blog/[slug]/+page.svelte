@@ -117,7 +117,7 @@
 				data-sidebar-scroll
 				class="sticky top-[5.5rem] max-h-[calc(100dvh_-_7.5rem)] overflow-y-auto pr-1 pb-6"
 			>
-				<SideBar {articles} currentSlug={data.slug} />
+				<SideBar items={data.timeline} currentSlug={data.slug} />
 			</div>
 		</aside>
 
@@ -198,7 +198,7 @@
 	</div>
 
 	<div data-sidebar-scroll class="max-h-[calc(85dvh_-_5.5rem)] overflow-y-auto px-5 pt-4 pb-8">
-		<SideBar {articles} currentSlug={data.slug} onNavigate={closeIndex} />
+		<SideBar items={data.timeline} currentSlug={data.slug} onNavigate={closeIndex} />
 	</div>
 </dialog>
 
