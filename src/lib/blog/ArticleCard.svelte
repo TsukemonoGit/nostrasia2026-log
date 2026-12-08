@@ -94,29 +94,7 @@
 		align-items: flex-start;
 	}
 
-	.article-meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 10px;
-		margin-bottom: 7px;
-	}
-
-	.article-lane {
-		padding: 3px 10px;
-		border-radius: 999px;
-		background: var(--lane-soft);
-		color: var(--lane);
-		font-size: 0.75rem;
-		font-weight: 600;
-	}
-
-	.article-number,
-	.article-date {
-		color: var(--color-ink-mute);
-		font-size: 0.75rem;
-		font-variant-numeric: tabular-nums;
-	}
+	
 
 	h2 {
 		margin: 0;
@@ -192,8 +170,5 @@
 			min-height: 80px;
 		}
 
-		.article-meta {
-			gap: 7px;
-		}
 	}
 </style>

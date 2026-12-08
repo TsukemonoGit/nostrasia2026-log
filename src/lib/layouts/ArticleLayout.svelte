@@ -1,7 +1,5 @@
 <script lang="ts">
 	import { laneLabels, type ArticleMeta } from '#lib/types.ts';
-	import { /*  asset, */ resolve } from '$app/paths';
-	// import type { AssetPath } from '$app/types';
 	import type { Snippet } from 'svelte';
 
 	interface Props extends ArticleMeta {
@@ -30,16 +28,11 @@
 
 <article
 	data-lane={lane}
-	class="mx-auto my-4 max-w-page rounded-card border border-line-strong bg-page px-5 pt-8 pb-16 md:my-8 md:px-12 md:pt-12"
+	class="relative w-full max-w-[760px] overflow-hidden rounded-card border border-line-strong bg-page px-5 pt-9 pb-12 md:px-12 md:pt-12 md:pb-16"
 >
-	<a
-		href={resolve('/')}
-		class="inline-block rounded-full border border-line px-3 py-1 text-xs text-ink-mute transition-colors hover:border-(--lane) hover:text-(--lane)"
-	>
-		← Top
-	</a>
+	<span aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-(--lane)"></span>
 
-	<header class=" mt-8 mb-10">
+	<header class="mb-10">
 		<!-- {#if thumb}
 			<img
 				src={asset(thumb as AssetPath)}
@@ -69,7 +62,7 @@
 
 	<div
 		{@attach fitImages}
-		class="prose max-w-none
+		class="prose max-w-none break-words
 			prose-headings:break-after-avoid prose-headings:tracking-tight
 			prose-h2:mt-10 prose-h2:mb-3 prose-h2:border-l-4 prose-h2:border-(--lane) prose-h2:pl-3 prose-h2:text-xl prose-h2:font-bold prose-h2:text-(--lane)
 			prose-h3:mt-10 prose-h3:mb-4 prose-h3:border-b prose-h3:border-line prose-h3:pb-2 prose-h3:text-xl prose-h3:font-bold prose-h3:text-ink
@@ -92,10 +85,4 @@
 	>
 		{@render children()}
 	</div>
-
-	<footer class="mt-12 border-t border-line pt-6">
-		<a href={resolve('/')} class="text-sm font-bold text-(--lane) hover:underline">
-			← Top にもどる
-		</a>
-	</footer>
 </article>
