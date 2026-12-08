@@ -102,3 +102,25 @@
 		{/each}
 	</div>
 </main>
+
+<style>
+	header a {
+		color: var(--color-accent);
+		font-weight: 500;
+		text-decoration-line: underline;
+		text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color 0.15s;
+	}
+
+	header a:hover {
+		text-decoration-color: var(--color-accent);
+	}
+
+	header a:focus-visible {
+		border-radius: 2px;
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+</style>
