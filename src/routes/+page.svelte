@@ -30,6 +30,11 @@
 			Nostrasia2026 フリマ参加 log
 		</h1>
 		<p class="mt-4 text-sm leading-[1.8] text-ink-sub">
+			これは、「<a href="https://adventar.org/calendars/12866" target="_blank" rel="noopener noreferrer">Nostr dvent Calendar 2026</a>」の11日目の記事です。<br />
+			昨日は、ocknamoさんの「<a href="" target="_blank" rel="noopener noreferrer">NosskeyをiOS Safari対応するためにやったこととか</a>」でした<br />
+			明日は、しおんさんの「<a href="" target="_blank" rel="noopener noreferrer">のすあじの感想 or 作ろうとしているものの話</a>」です。
+		</p>
+		<p class="mt-4 text-sm leading-[1.8] text-ink-sub">
 			11/29 GOX Tokyoで行われたNostrasia2026<br />
 			にむけてあれこれいっぱいやったのでひとつの記事にはおさまらなかったやつ
 		</p>
