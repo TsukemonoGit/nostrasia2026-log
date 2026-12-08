@@ -4,7 +4,7 @@ date: 2026-10-13
 dateLabel: 10/13–11/2
 lane: app
 phase: oct
-thumb: /craftill-register-app/IMG_0270.PNG
+thumb: /craftill-register-app/IMG_0267_crop.jpg
 summary: オフライン優先のPOSレジアプリと在庫公開Webを6週間で作った記録
 ---
 

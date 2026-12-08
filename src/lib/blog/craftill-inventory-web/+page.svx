@@ -4,7 +4,7 @@ date: 2026-11-02
 dateLabel: 11/2-12
 lane: app
 phase: nov
-thumb: /craftill-inventory-web/01.png
+thumb: /craftill-inventory-web/01_crop.jpg
 summary: レジアプリと連動
 ---
 

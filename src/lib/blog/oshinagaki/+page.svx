@@ -4,7 +4,7 @@ date: 2026-10-22
 dateLabel: 10月下旬
 lane: design
 phase: oct
-thumb: /oshinagaki/oshinagaki2.png
+thumb: /oshinagaki/oshinagaki2_crop.jpg
 summary: AIをしばきながら自分でしあげる
 ---
 
