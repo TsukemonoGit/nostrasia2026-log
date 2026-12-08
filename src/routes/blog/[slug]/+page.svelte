@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { centerInContainer } from '#lib/scroll.ts';
 	import SideBar from '#lib/SideBar.svelte';
 	import type { PageProps } from './$types';
 
@@ -9,6 +10,7 @@
 	const Article = $derived(data.post?.default);
 	const articles = $derived(data.articles);
 	const currentIndex = $derived(articles.findIndex((article) => article.slug === data.slug));
+	const currentPosition = $derived(Math.max(currentIndex, 0) + 1);
 	const previous = $derived(currentIndex > 0 ? articles[currentIndex - 1] : undefined);
 	const next = $derived(
 		currentIndex >= 0 && currentIndex < articles.length - 1 ? articles[currentIndex + 1] : undefined
@@ -27,14 +29,7 @@
 			const current = indexDialog?.querySelector<HTMLElement>('[aria-current="page"]');
 			if (!container || !current) return;
 
-			const top =
-				current.getBoundingClientRect().top -
-				container.getBoundingClientRect().top +
-				container.scrollTop;
-			container.scrollTop = Math.max(
-				0,
-				top - container.clientHeight / 2 + current.clientHeight / 2
-			);
+			centerInContainer(container, current);
 		});
 	}
 
@@ -102,7 +97,7 @@
 		>
 			目次
 			<span class="text-[0.6875rem] font-normal text-ink-mute tabular-nums">
-				{Math.max(currentIndex, 0) + 1}/{articles.length}
+				{currentPosition}/{articles.length}
 			</span>
 		</button>
 	</div>

@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { SvelteMap } from 'svelte/reactivity';
 	import type { Attachment } from 'svelte/attachments';
-	import { pheseLabels, type Article, type LogItem, type Phase } from '#lib/types.ts';
+	import { centerInContainer } from '#lib/scroll.ts';
+	import { articlesInOrder, groupByPhase, isArticle, logKey } from '#lib/timeline.ts';
+	import { phaseLabels, type LogItem } from '#lib/types.ts';
 
 	interface Props {
 		items: LogItem[];
@@ -13,22 +14,10 @@
 
 	let { items, currentSlug, onNavigate }: Props = $props();
 
-	const phaseGroups = $derived.by(() => {
-		const groups = new SvelteMap<Phase, LogItem[]>();
-		for (const item of items) {
-			const list = groups.get(item.phase);
-			if (list) list.push(item);
-			else groups.set(item.phase, [item]);
-		}
-		return [...groups] as [Phase, LogItem[]][];
-	});
+	const phaseGroups = $derived(groupByPhase(items));
 
 	// 目次に表示される順番（フェーズ順）で記事だけを取り出す
-	const articles = $derived(
-		phaseGroups.flatMap(([, phaseItems]) =>
-			phaseItems.filter((item): item is Article => item.type === 'article')
-		)
-	);
+	const articles = $derived(articlesInOrder(items));
 	const currentIndex = $derived(articles.findIndex((article) => article.slug === currentSlug));
 	const progress = $derived(
 		articles.length > 0 ? ((Math.max(currentIndex, 0) + 1) / articles.length) * 100 : 0
@@ -53,11 +42,7 @@
 		const container = node.closest<HTMLElement>('[data-sidebar-scroll]');
 		if (!container || container.clientHeight === 0) return;
 
-		const top =
-			node.getBoundingClientRect().top -
-			container.getBoundingClientRect().top +
-			container.scrollTop;
-		container.scrollTop = Math.max(0, top - container.clientHeight / 2 + node.clientHeight / 2);
+		centerInContainer(container, node);
 	});
 </script>
 
@@ -93,20 +78,20 @@
 
 <nav class="mt-5" aria-label="log の目次">
 	<div class="grid gap-5">
-		{#each phaseGroups as [phase, items] (phase)}
-			<section aria-label={pheseLabels[phase]}>
+		{#each phaseGroups as [phase, phaseItems] (phase)}
+			<section aria-label={phaseLabels[phase]}>
 				<h3
 					class="m-0 mb-1.5 flex items-center gap-2 text-[0.625rem] font-bold tracking-[0.2em] text-ink-mute uppercase after:h-px after:flex-1 after:bg-line after:content-['']"
 				>
-					{pheseLabels[phase]}
+					{phaseLabels[phase]}
 				</h3>
 
 				<ol
 					class="relative m-0 list-none p-0 before:absolute before:top-2 before:bottom-2 before:left-[3.5px] before:w-px before:bg-line before:content-['']"
 				>
-					{#each items as item, itemIndex (item.type === 'article' ? item.slug : `${item.date}-${itemIndex}`)}
+					{#each phaseItems as item, itemIndex (logKey(item, itemIndex))}
 						<li>
-							{#if item.type === 'article'}
+							{#if isArticle(item)}
 								{@const isCurrent = item.slug === currentSlug}
 								<a
 									{@attach bindCurrent(isCurrent)}

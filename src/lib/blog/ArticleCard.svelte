@@ -22,7 +22,7 @@
 		{/if}
 	</div>
 
-	<div class="article-content related">
+	<div class="article-content">
 		<h2>{article.title}</h2>
 		<div
 			class="absolute right-1 bottom-1 z-10 text-xs font-bold text-(--lane)/50"
@@ -93,8 +93,6 @@
 		flex-direction: column;
 		align-items: flex-start;
 	}
-
-	
 
 	h2 {
 		margin: 0;
@@ -169,6 +167,5 @@
 		.thumb-placeholder {
 			min-height: 80px;
 		}
-
 	}
 </style>

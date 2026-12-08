@@ -10,7 +10,7 @@ export const laneLabels: Record<Lane, string> = {
 /** フェーズ（縦ログの見出しグループ） */
 export type Phase = 'jun' | 'sep' | 'oct' | 'nov' | 'event' | 'after';
 
-export const pheseLabels: Record<Phase, string> = {
+export const phaseLabels: Record<Phase, string> = {
 	jun: 'jun',
 	sep: 'sep',
 	oct: 'oct',
