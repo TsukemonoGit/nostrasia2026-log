@@ -28,8 +28,8 @@
 			>
 				Nostr dvent Calendar 2026
 			</a>」の11日目の記事です。<br />
-			昨日は、ocknamoさんの「<a href="" target="_blank" rel="noopener noreferrer">
-				NosskeyをiOS Safari対応するためにやったこととか
+			昨日は、ocknamoさんの「<a href="https://zenn.dev/ocknamo/articles/2a038c23d8bc19" target="_blank" rel="noopener noreferrer">
+				MuseをSNSのボットアカウントとして運用する
 			</a>」でした<br />
 			明日は、しおんさんの「<a href="" target="_blank" rel="noopener noreferrer">
 				のすあじの感想 or 作ろうとしているものの話
