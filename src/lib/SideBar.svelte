@@ -144,7 +144,7 @@
 								<div class="relative flex cursor-default items-start gap-2.5 py-1 pr-1.5">
 									<span
 										aria-hidden="true"
-										class="relative z-10 mt-[0.45rem] ml-px size-1.5 shrink-0 rounded-full border border-dot bg-page"
+										class="relative z-10 mt-1.5 ml-[2px] size-1 shrink-0 rounded-full bg-ink-mute"
 									></span>
 									<span class="min-w-0 flex-1 text-[0.6875rem] leading-[1.45] text-ink-mute">
 										{#if item.dateLabel}
