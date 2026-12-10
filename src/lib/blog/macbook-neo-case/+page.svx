@@ -2,7 +2,7 @@
 
 title: MacBookNeo入れを作る
 date: 2026-10-10
-dateLabel: 10/10
+dateLabel: 10/1-10
 lane: thing
 phase: oct
 thumb: /macbook-neo-case/01.jpg
@@ -25,9 +25,13 @@ Webアプリでもいいけど、折角なので、Swiftでアプリを作りた
 ミシンはある！布はさがせばあるやろ！<br>
 ということで、お裁縫しました。
 
-とはいえ、ミシン初心者なので、ネットでいろいろ調べる。
+とはいえ、ミシン初心者なので、ネットでいろいろ調べる。<br/>
+10月1日から9日までは勉強のターン<br/>
+制作は10月10日
+
 最終的に参考にしたのはこの動画<br>
 [https://www.youtube.com/watch?v=qFS6oTYF3_c](https://www.youtube.com/watch?v=qFS6oTYF3_c)
+
 
 
 ## できた
