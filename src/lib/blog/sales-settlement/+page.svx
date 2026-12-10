@@ -29,9 +29,9 @@ Craftillの売上記録をエクスポートして、<br>
 ## こんなかんじ
 
 :::gallery
-![売上記録をエクスポート](/sales-settlement/1.png)
+![](/sales-settlement/1.png)
 
-![集計ページ](/sales-settlement/2.png)
+![](/sales-settlement/2.png)
 
 :::
 
