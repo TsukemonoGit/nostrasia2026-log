@@ -4,6 +4,7 @@ date: 2026-12-02
 dateLabel: 12/2
 lane: thing
 phase: after
+thumb: /seedsigner/1.jpg
 summary: しぐなーだよ
 ---
 
