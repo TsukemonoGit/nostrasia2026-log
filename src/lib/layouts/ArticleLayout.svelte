@@ -70,13 +70,14 @@
 			prose-h4:mt-8 prose-h4:mb-3 prose-h4:border-l-2 prose-h4:border-(--lane) prose-h4:pl-3 prose-h4:text-base prose-h4:font-bold prose-h4:text-ink
 			prose-h5:mt-6 prose-h5:mb-2 prose-h5:text-sm prose-h5:font-bold prose-h5:text-ink-sub
 			prose-h6:mt-6 prose-h6:mb-2 prose-h6:text-xs prose-h6:font-bold prose-h6:tracking-wider prose-h6:text-ink-mute
-			prose-p:mt-0 prose-p:mb-6 prose-p:text-[0.9375rem] prose-p:leading-[1.9] prose-p:text-ink-body
+			prose-p:mt-0 prose-p:mb-4 prose-p:text-[0.9375rem] prose-p:leading-[1.9] prose-p:text-ink-body
 			prose-a:text-info prose-a:underline
 			prose-a:underline-offset-4 prose-a:hover:text-accent prose-blockquote:mt-0 prose-blockquote:mb-6
 			prose-blockquote:rounded-card prose-blockquote:border-0 prose-blockquote:bg-surface-soft prose-blockquote:px-5 prose-blockquote:py-4
 			prose-blockquote:font-bold prose-blockquote:text-ink prose-blockquote:not-italic prose-figure:mt-0 prose-figure:mb-6 prose-figure:[column-span:all] prose-figcaption:mt-2 prose-figcaption:text-xs prose-figcaption:text-ink-sub prose-strong:font-bold
 			prose-strong:text-ink prose-code:rounded prose-code:bg-chip
 			prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em] prose-code:font-normal prose-code:text-chip-ink prose-code:before:content-none prose-code:after:content-none prose-ul:mt-0 prose-ul:mb-4
+			prose-ol:mt-0 prose-ol:mb-4
 			prose-li:my-1 prose-li:text-[0.9375rem] prose-li:text-ink-body
 			prose-img:my-0 prose-img:h-auto prose-img:w-[calc(18rem*max(1,var(--r,1)))] prose-img:max-w-full prose-img:rounded-card prose-img:border prose-img:border-line
 			prose-hr:border-line [&_blockquote_p]:m-0 [&_blockquote_p]:before:content-none
