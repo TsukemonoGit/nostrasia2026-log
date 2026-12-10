@@ -99,13 +99,13 @@
 									data-lane={item.lane}
 									aria-current={isCurrent ? 'page' : undefined}
 									onclick={() => onNavigate?.()}
-									class="group relative flex items-start gap-2.5 rounded-md py-3 pr-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+									class="group relative flex items-start gap-2.5 rounded-md py-3 pr-1.5 transition-colors hover:bg-(--lane-soft)/55 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-(--lane-soft)/80"
 								>
 									<span
 										aria-hidden="true"
 										class="relative z-10 mt-[0.32rem] size-2 shrink-0 rounded-full border transition-all {isCurrent
 											? 'border-(--lane) bg-(--lane) ring-4 ring-(--lane-soft)'
-											: 'border-(--lane)/60 bg-page group-hover:border-(--lane)'}"
+											: 'border-(--lane)/60 bg-page group-hover:scale-110 group-hover:border-(--lane) group-hover:bg-(--lane)'}"
 									></span>
 
 									<span class="min-w-0 flex-1">
@@ -131,13 +131,20 @@
 										>
 											いま
 										</span>
+									{:else}
+										<span
+											aria-hidden="true"
+											class="mt-[0.2rem] shrink-0 -translate-x-1 text-xs leading-none text-(--lane) opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+										>
+											→
+										</span>
 									{/if}
 								</a>
 							{:else}
-								<div class="relative flex items-start gap-2.5 py-1 pr-1.5">
+								<div class="relative flex cursor-default items-start gap-2.5 py-1 pr-1.5">
 									<span
 										aria-hidden="true"
-										class="relative z-10 mt-1.5 ml-[2px] size-1 shrink-0 rounded-full bg-ink-mute"
+										class="relative z-10 mt-[0.45rem] ml-px size-1.5 shrink-0 rounded-full border border-dot bg-page"
 									></span>
 									<span class="min-w-0 flex-1 text-[0.6875rem] leading-[1.45] text-ink-mute">
 										{#if item.dateLabel}
@@ -146,6 +153,11 @@
 											</span>
 										{/if}
 										{item.text}
+									</span>
+									<span
+										class="mt-[0.1rem] shrink-0 text-[0.5rem] font-semibold tracking-[0.14em] text-ink-faint select-none"
+									>
+										記録
 									</span>
 								</div>
 							{/if}
