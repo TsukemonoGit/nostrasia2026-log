@@ -154,11 +154,6 @@
 										{/if}
 										{item.text}
 									</span>
-									<span
-										class="mt-[0.1rem] shrink-0 text-[0.5rem] font-semibold tracking-[0.14em] text-ink-faint select-none"
-									>
-										記録
-									</span>
 								</div>
 							{/if}
 						</li>
