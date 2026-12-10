@@ -1,10 +1,10 @@
 ---
-title: お品書きを作成する
-date: 2026-10-22
-dateLabel: 10月下旬
+title: モニターイラスト
+date: 2026-11-27
+dateLabel: 9/16-11/27
 lane: design
-phase: oct
-thumb: /oshinagaki/oshinagaki2_crop.jpg
+phase: nov
+thumb: /monitor-art/04.webp
 summary: AIをしばきながら自分でしあげる
 ---
 
@@ -57,6 +57,6 @@ Canvaで合体させた
 :::
 
 :::chat[2026/11/27](from=me)
-できた！
+できた！(クリスタで背景かいた)
 ![img](/monitor-art/04.webp)
 :::
