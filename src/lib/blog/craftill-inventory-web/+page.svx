@@ -6,6 +6,7 @@ lane: app
 phase: nov
 thumb: /craftill-inventory-web/01_crop.jpg
 summary: レジアプリと連動
+repos: [https://github.com/TsukemonoGit/Craftill]
 ---
 
 ## 概要

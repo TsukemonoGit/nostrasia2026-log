@@ -6,6 +6,7 @@ lane: app
 phase: oct
 thumb: /craftill-register-app/IMG_0267_crop.jpg
 summary: オフライン優先のPOSレジアプリと在庫公開Webを6週間で作った記録
+repos: [https://github.com/TsukemonoGit/Craftill]
 ---
 
 ## 概要

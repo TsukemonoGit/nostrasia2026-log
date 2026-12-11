@@ -5,6 +5,7 @@ dateLabel: おわり
 lane: thing
 phase: after
 summary: Nostrasia2026に出てみて、やってよかったこと、次にやること
+repos: [https://github.com/TsukemonoGit/imgResize, https://github.com/TsukemonoGit/nostrasia2026-log]
 ---
 
 ## おわりに

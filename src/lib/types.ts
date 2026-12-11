@@ -31,6 +31,8 @@ export type ArticleMeta = {
 	summary: string;
 	/** サムネイル。未設定ならプレースホルダー表示 */
 	thumb?: string;
+	/** 記事末尾に出す GitHub リポジトリのURL */
+	repos?: string[];
 	/** 「使ったもの」チップ */
 	// tools?: string[];
 };

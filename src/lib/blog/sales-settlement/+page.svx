@@ -6,6 +6,7 @@ lane: app
 phase: after
 thumb: /sales-settlement/1_crop.jpg
 summary: 精算！
+repos: [https://github.com/TsukemonoGit/Craftill]
 ---
 
 ## きっかけ

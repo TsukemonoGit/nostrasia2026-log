@@ -1,13 +1,14 @@
 <script lang="ts">
 	import { laneLabels, type ArticleMeta } from '#lib/types.ts';
 	import ImageLightbox from '#lib/ImageLightbox.svelte';
+	import RepoNote from '#lib/RepoNote.svelte';
 	import { imageZoom, type ZoomTarget } from '#lib/image-zoom.ts';
 	import type { Snippet } from 'svelte';
 
 	interface Props extends ArticleMeta {
 		children: Snippet;
 	}
-	let { title, date, dateLabel, lane, /*  phase, */ summary, /* thumb, */ children }: Props =
+	let { title, date, dateLabel, lane, /*  phase, */ summary, /* thumb, */ repos, children }: Props =
 		$props();
 
 	import type { Attachment } from 'svelte/attachments';
@@ -95,6 +96,10 @@
 	>
 		{@render children()}
 	</div>
+
+	{#if repos?.length}
+		<RepoNote urls={repos} />
+	{/if}
 
 	<ImageLightbox image={zoom} onClose={() => (zoom = null)} />
 </article>
