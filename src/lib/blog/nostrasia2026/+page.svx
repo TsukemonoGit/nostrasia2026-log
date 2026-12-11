@@ -8,6 +8,8 @@ thumb: /nostrasia2026/1.jpg
 summary: たのしかった
 ---
 
+<!-- prettier-ignore-start -->
+
 ## はわわ
 
 とうとうイベントの日です！！！！
@@ -18,17 +20,38 @@ summary: たのしかった
 ![](/nostrasia2026/6.jpg)
 :::
 
-
 ## 11/28
 
-もののこころでおひるごはん
+### おひる
+
+もののこころ
 ![](/nostrasia2026/0.jpg)
 
-四谷ラボでちょびっと名札作成の手伝い
 
-国際卓球大会
+### 四谷ラボ
+ちょびっと名札作成の手伝い
+![](/nostrasia2026/08.jpg)
+
+### 国際卓球大会
+ビリではなかった
+
+### 夜ごはん
+鳥貴族
+:::gallery
+![](/nostrasia2026/09.jpg)
+![](/nostrasia2026/10.jpg)
+:::
+
+### 宿
+
+![](/nostrasia2026/11.jpg)
 
 ## 11/29
+
+### 朝ごはん
+![](/nostrasia2026/24.jpg)
+
+### Nostrasia2026
 ![](/nostrasia2026/1.jpg)
 
 たのしかった！
@@ -38,28 +61,73 @@ summary: たのしかった
 ごはんもたべた！
 
 ほとんどの人がsats払いだったので、コイントレーの出番はほとんどなかったよ！
+
 :::gallery
 ![](/nostrasia2026/7.jpg)
 ![](/nostrasia2026/2.jpg)
 ![](/nostrasia2026/3.jpg)
-
 :::
 
+### HUB
+あるんふぉふぉ沈没パフェたべた
+![](/nostrasia2026/fofo.jpg)
+
 ### 例のあれ
+
 ![](/nostrasia2026/4.jpg)
 
 webpで提出していたため表示されなかったよ！
-
 
 ![img](/monitor-art/04.webp)
 
 ## 11/30
 
-新宿から渋谷まで歩いた
+### 朝ごはん
+![](/nostrasia2026/25.jpg)
+
+### 新宿から渋谷まで歩いた
+
+:::gallery
+![](/nostrasia2026/20.jpg)
+![](/nostrasia2026/21.jpg)
+![](/nostrasia2026/22.jpg)
+:::
+
 
 ちょっとだけたまごっち祭した
 
+### お昼ごはん
 人間関係でパスタたべたおいしかった
+![](/nostrasia2026/26.jpg)
 
+### 本屋
+
+![](/nostrasia2026/23.jpg)
+
+
+### お土産
+PISTA & TOKYO でお土産買った！
+![](/nostrasia2026/27.jpg)
 偶然にも同じ飛行機で帰る人がいたので、気楽に家まで帰れました。<br>
 ありがとう、油断できない。
+
+## おまけ
+
+11/22 に購入したTamagotchi Paradise Neon Planets を当然イベントにも持っていっていたのですが、
+
+イベントに夢中でお世話が疎かになってしまったため、ぱらぼらっちがお亡くなりになってしまいました。
+
+次はもっと上手くお世話できるように頑張ります。
+
+:::gallery
+![](/nostrasia2026/tamago-1.jpg)
+![](/nostrasia2026/tamago-8.jpg)
+![](/nostrasia2026/tamago-2.jpg)
+![](/nostrasia2026/tamago-3.jpg)
+![](/nostrasia2026/tamago-4.jpg)
+![](/nostrasia2026/tamago-5.jpg)
+![](/nostrasia2026/tamago-6.jpg)
+![](/nostrasia2026/tamago-7.jpg)
+:::
+
+<!-- prettier-ignore-end -->
