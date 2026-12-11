@@ -4,6 +4,7 @@ import { toc } from '@mdsvex/plugin-toc';
 import { figures } from '@mdsvex/plugin-figures';
 import { code_blocks } from '@mdsvex/plugin-code-blocks';
 import { mdsvex } from 'mdsvex';
+import { imageSizes } from './src/lib/mdsvex-image-size.ts';
 import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
@@ -18,6 +19,7 @@ export default defineConfig({
 			templates: { default: '#lib/layouts/ArticleLayout.svelte' },
 			heading_ids: true,
 			unwrap_images: true,
+			parse_plugins: [imageSizes()],
 			components: '#lib/markdown.ts',
 			plugins: [code_blocks(), figures(), toc(), external_links(), page_data()]
 		}),

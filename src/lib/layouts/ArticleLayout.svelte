@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { laneLabels, type ArticleMeta } from '#lib/types.ts';
+	import ImageLightbox from '#lib/ImageLightbox.svelte';
+	import { imageZoom, type ZoomTarget } from '#lib/image-zoom.ts';
 	import type { Snippet } from 'svelte';
 
 	interface Props extends ArticleMeta {
@@ -10,9 +12,14 @@
 
 	import type { Attachment } from 'svelte/attachments';
 
-	// 画像の縦横比(幅/高さ)を --r に入れる
+	let zoom = $state.raw<ZoomTarget | null>(null);
+	const zoomImages = imageZoom((target) => (zoom = target));
+
+	// 画像の縦横比(幅/高さ)を --r に入れる。
+	// 通常は mdsvex がビルド時に --r を埋め込むので、未対応形式のフォールバック。
 	const fitImages: Attachment<HTMLElement> = (node) => {
 		const setRatio = (img: HTMLImageElement) => {
+			if (img.style.getPropertyValue('--r')) return;
 			if (img.naturalWidth && img.naturalHeight) {
 				img.style.setProperty('--r', String(img.naturalWidth / img.naturalHeight));
 			}
@@ -62,6 +69,7 @@
 
 	<div
 		{@attach fitImages}
+		{@attach zoomImages}
 		class="prose max-w-none wrap-break-word
 			prose-headings:break-after-avoid prose-headings:tracking-tight
 			prose-h1:mt-12 prose-h1:mb-5 prose-h1:border-b-2 prose-h1:border-(--lane) prose-h1:pb-3 prose-h1:text-2xl prose-h1:leading-tight prose-h1:font-bold prose-h1:text-ink
@@ -76,8 +84,8 @@
 			prose-blockquote:rounded-card prose-blockquote:border-0 prose-blockquote:bg-surface-soft prose-blockquote:px-5 prose-blockquote:py-4
 			prose-blockquote:font-bold prose-blockquote:text-ink prose-blockquote:not-italic prose-figure:mt-0 prose-figure:mb-6 prose-figure:[column-span:all] prose-figcaption:mt-2 prose-figcaption:text-xs prose-figcaption:text-ink-sub prose-strong:font-bold
 			prose-strong:text-ink prose-code:rounded prose-code:bg-chip
-			prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em] prose-code:font-normal prose-code:text-chip-ink prose-code:before:content-none prose-code:after:content-none prose-ul:mt-0 prose-ul:mb-4
-			prose-ol:mt-0 prose-ol:mb-4
+			prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.85em] prose-code:font-normal prose-code:text-chip-ink prose-code:before:content-none prose-code:after:content-none prose-ol:mt-0 prose-ol:mb-4
+			prose-ul:mt-0 prose-ul:mb-4
 			prose-li:my-1 prose-li:text-[0.9375rem] prose-li:text-ink-body
 			prose-img:my-0 prose-img:h-auto prose-img:w-[calc(18rem*max(1,var(--r,1)))] prose-img:max-w-full prose-img:rounded-card prose-img:border prose-img:border-line
 			prose-hr:border-line [&_blockquote_p]:m-0 [&_blockquote_p]:before:content-none
@@ -87,4 +95,6 @@
 	>
 		{@render children()}
 	</div>
+
+	<ImageLightbox image={zoom} onClose={() => (zoom = null)} />
 </article>
