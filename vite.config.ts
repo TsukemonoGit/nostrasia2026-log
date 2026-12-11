@@ -9,8 +9,11 @@ import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+
+const base = (process.argv.includes('dev') ? '' : (process.env.BASE_PATH ?? '')) as
+	'' | `/${string}`;
 
 export default defineConfig({
 	plugins: [
@@ -19,7 +22,7 @@ export default defineConfig({
 			templates: { default: '#lib/layouts/ArticleLayout.svelte' },
 			heading_ids: true,
 			unwrap_images: true,
-			parse_plugins: [imageSizes()],
+			parse_plugins: [imageSizes({ base })],
 			components: '#lib/markdown.ts',
 			plugins: [code_blocks(), figures(), toc(), external_links(), page_data()]
 		}),
@@ -32,13 +35,10 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
+			// GitHub Pages などに置くための静的サイトとして出力する
 			adapter: adapter(),
 			paths: {
-				base: (process.argv.includes('dev') ? '' : (process.env.BASE_PATH ?? '')) as
-					'' | `/${string}`
+				base
 			}
 		})
 	],

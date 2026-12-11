@@ -12,11 +12,18 @@ type Size = {
 /** 同じ画像を何度も読まないためのキャッシュ */
 const sizeCache = new Map<string, Size | null>();
 
+export type ImageSizeOptions = {
+	/** サブパス配信（GitHub Pages など）で画像URLの先頭に付ける */
+	base?: string;
+};
+
 /**
  * Markdown の画像に、ビルド時に実ファイルの縦横比（--r）と width / height を埋め込む。
  * これがないと、ハイドレーション後に JS が --r を入れるまで画像の幅が変わってしまう。
  */
-export function imageSizes(): ParsePlugin {
+export function imageSizes(options: ImageSizeOptions = {}): ParsePlugin {
+	const base = options.base?.replace(/\/$/, '') ?? '';
+
 	return {
 		name: 'image-sizes',
 		image: {
@@ -41,6 +48,17 @@ export function imageSizes(): ParsePlugin {
 					const style =
 						typeof node.attrs.style === 'string' && node.attrs.style ? `${node.attrs.style}; ` : '';
 					node.attrs.style = `${style}--r: ${Number(ratio.toFixed(4))}`;
+
+					// GitHub Pages の /リポジトリ名/ 配下でも画像を読めるようにする
+					if (
+						base &&
+						src.startsWith('/') &&
+						!src.startsWith('//') &&
+						src !== base &&
+						!src.startsWith(`${base}/`)
+					) {
+						node.attrs.src = `${base}${src}`;
+					}
 				};
 			}
 		}

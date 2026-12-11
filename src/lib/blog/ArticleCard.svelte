@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { type Article, laneLabels } from '#lib/types.ts';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
+	import type { AssetPath } from '$app/types';
 
 	interface Props {
 		article: Article;
@@ -16,7 +17,7 @@
 >
 	<div class="article-thumb">
 		{#if article.thumb}
-			<img src={article.thumb} alt="" loading="lazy" />
+			<img src={asset(article.thumb as AssetPath)} alt="" loading="lazy" />
 		{:else}
 			<div class="thumb-placeholder" aria-hidden="true"></div>
 		{/if}
