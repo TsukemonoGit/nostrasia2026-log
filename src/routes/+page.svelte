@@ -31,8 +31,8 @@
 			昨日は、ocknamoさんの「<a href="https://zenn.dev/ocknamo/articles/2a038c23d8bc19" target="_blank" rel="noopener noreferrer">
 				MuseをSNSのボットアカウントとして運用する
 			</a>」でした<br />
-			明日は、しおんさんの「<a href="" target="_blank" rel="noopener noreferrer">
-				のすあじの感想 or 作ろうとしているものの話
+			明日は、しおんさんの「<a href="https://note.com/shi_on_72/n/nbeb2d60eb31c" target="_blank" rel="noopener noreferrer">
+				Nostrで音楽SNS「Curatly」を作り始めた話
 			</a>」です。
 		</p>
 		<p class="mt-4 text-sm leading-[1.8] text-ink-sub">
